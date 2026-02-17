@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Système de Gestion de Vente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🛒 Système de Gestion de Vente</h1>
+    <button onclick="ouvrirLogin()">🔐 Admin</button>
+<button onclick="deconnexion()" id="logoutBtn" style="display:none;">🚪 Déconnexion</button>
+
+<div id="loginBox" style="display:none;">
+    <h3>Connexion Admin</h3>
+    <input type="text" id="username" placeholder="Nom utilisateur">
+    <input type="password" id="password" placeholder="Mot de passe">
+    <button onclick="connexion()">Se connecter</button>
+    <p id="loginMessage"></p>
+</div>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>📦 Produits</h2>
+            <table id="produitsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prix (FC)</th>
+                        <th>Stock</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>💰 Faire une vente</h2>
+            <div class="card" id="adminPanel" style="display:none;">
+    <h2>⚙️ Espace Admin</h2>
+
+    <h4>Ajouter un produit</h4>
+    <input type="text" id="newNom" placeholder="Nom du produit">
+    <input type="number" id="newPrix" placeholder="Prix">
+    <input type="number" id="newStock" placeholder="Stock">
+    <button onclick="ajouterProduit()">Ajouter</button>
+</div>
+
+            <label>ID Produit :</label>
+            <input type="number" id="produitId">
+
+            <label>Quantité :</label>
+            <input type="number" id="quantite">
+
+            <button onclick="vendre()">Vendre</button>
+
+            <p id="message"></p>
+        </div>
+
+        <div class="card">
+            <h2>📊 Historique des ventes</h2>
+            <ul id="ventesList"></ul>
+            <h3 id="chiffreAffaire"></h3>
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
